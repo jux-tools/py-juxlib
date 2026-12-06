@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-06
+
 ### Fixed
 
 - Refresh `uv.lock` for advisories behind every open code-scanning alert: `certifi`
@@ -207,7 +209,8 @@ Tagged but never published to PyPI; see 0.3.3.
 - **Unit Tests**: 122 total
 - **Test Coverage**: 87%
 
-[Unreleased]: https://github.com/jux-tools/py-juxlib/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jux-tools/py-juxlib/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/jux-tools/py-juxlib/compare/v0.3.4...v0.3.5
 [0.3.0]: https://github.com/jux-tools/py-juxlib/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/jux-tools/py-juxlib/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/jux-tools/py-juxlib/compare/v0.1.0...v0.2.0
