@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-06
+
+### Fixed
+
+- Refresh `uv.lock` for advisories behind every open code-scanning alert: `certifi`
+  2026.11.20 (runtime), `filelock` 4.3.3 and `virtualenv` 21.16.0 (development)
+
+### Changed
+
+- CI: move every pinned action to its current release, still pinned by commit SHA:
+  `actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `actions/upload-artifact` v7.0.2,
+  `actions/download-artifact` v8.0.2, `astral-sh/setup-uv` v10.4.2, `codecov/codecov-action`
+  v7.1.1, `github/codeql-action/upload-sarif` v4.39.5. All run on Node.js 24; the Node.js 20
+  versions were deprecated on GitHub-hosted runners. Supersedes Dependabot's February
+  pull requests, which targeted `main` and older releases
+
 ## [0.3.4] - 2026-09-26
 
 ### Fixed
@@ -193,7 +209,8 @@ Tagged but never published to PyPI; see 0.3.3.
 - **Unit Tests**: 122 total
 - **Test Coverage**: 87%
 
-[Unreleased]: https://github.com/jux-tools/py-juxlib/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jux-tools/py-juxlib/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/jux-tools/py-juxlib/compare/v0.3.4...v0.3.5
 [0.3.0]: https://github.com/jux-tools/py-juxlib/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/jux-tools/py-juxlib/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/jux-tools/py-juxlib/compare/v0.1.0...v0.2.0
