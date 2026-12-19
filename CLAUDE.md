@@ -134,7 +134,7 @@ dev = [
     "hypothesis>=6.0",
     "ruff>=0.4",
     "mypy>=1.10",
-    "pre-commit>=3.0",
+    "prek>=0.5.10",
 ]
 ```
 

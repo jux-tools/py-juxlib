@@ -36,7 +36,8 @@ Single source of truth for all quality settings in py-juxlib.
 
 | Tool | Min Version | Purpose |
 |------|-------------|---------|
-| pre-commit | 3.0 | Hook framework |
+| prek | 0.5.10 | Hook runner, reads pre-commit's configuration format |
+| git | 2.54 | Runs the push guard from its configuration |
 | ruff | 0.4 | Linting and formatting |
 | mypy | 1.10 | Type checking |
 | pytest | 8.0 | Testing |
@@ -47,8 +48,22 @@ Single source of truth for all quality settings in py-juxlib.
 | File | Tool | Purpose |
 |------|------|---------|
 | `.editorconfig` | Editors | Formatting baseline |
-| `.pre-commit-config.yaml` | pre-commit | Hook definitions |
+| `.pre-commit-config.yaml` | prek | Hook definitions |
+| `scripts/check-push-refs.sh` | git | Push guard: only `main` and tags go to GitHub/GitLab |
 | `pyproject.toml` | ruff, mypy, pytest | Tool-specific settings |
+
+## Installing the Hooks
+
+Once per clone:
+
+```bash
+prek install --hook-type pre-commit --hook-type pre-push
+git config hook.push-refs.event pre-push
+git config hook.push-refs.command scripts/check-push-refs.sh
+```
+
+The push guard is set in git's configuration rather than in `.pre-commit-config.yaml`
+because prek and pre-commit show a hook only the first ref of a push.
 
 ## Validation Checklist
 

@@ -54,7 +54,7 @@ dev = [
     "responses>=0.25",
     "ruff>=0.4",
     "mypy>=1.10",
-    "pre-commit>=3.0",
+    "prek>=0.5.10",
     "types-requests>=2.31",
     "lxml-stubs>=0.5",
 ]
