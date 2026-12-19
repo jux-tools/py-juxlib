@@ -9,7 +9,7 @@ Draft
 
 ## Context
 
-The Jux API specification defines a package submission endpoint ([jux-openapi ADR-0003](../../../jux-openapi/docs/adr/0003-signed-container-package-support.md)) for receiving `.jxz` signed containers:
+The Jux API specification defines a package submission endpoint ([jux-openapi ADR-0003](https://github.com/jux-tools/jux-openapi/blob/main/docs/adr/0003-signed-container-package-support.md)) for receiving `.jxz` signed containers:
 
 ```
 POST /api/v1/reports/package
@@ -63,7 +63,7 @@ def submit_package(
     ...
 ```
 
-The default 50 MB limit matches the server-side default from the [Server Implementer's Guide](../../../jux-openapi/docs/guides/server-implementers-guide.md).
+The default 50 MB limit matches the server-side default from the [Server Implementer's Guide](https://github.com/jux-tools/jux-openapi/blob/main/docs/guides/server-implementers-guide.md).
 
 ### Error Handling
 
@@ -160,7 +160,7 @@ pytest-jux and behave-jux can adopt package submission incrementally:
 
 ## Related
 
-- [jux-openapi ADR-0003](../../../jux-openapi/docs/adr/0003-signed-container-package-support.md) — API contract this implements
-- [jux-openapi Server Implementer's Guide](../../../jux-openapi/docs/guides/server-implementers-guide.md) — Server-side handling recommendations
+- [jux-openapi ADR-0003](https://github.com/jux-tools/jux-openapi/blob/main/docs/adr/0003-signed-container-package-support.md) — API contract this implements
+- [jux-openapi Server Implementer's Guide](https://github.com/jux-tools/jux-openapi/blob/main/docs/guides/server-implementers-guide.md) — Server-side handling recommendations
 - [ADR-0004](0004-jxz-container-building.md) — py-jxz dependency for container building
 - [ADR-0003](0003-use-python-technology-stack.md) — Technology stack (requests, signxml)
