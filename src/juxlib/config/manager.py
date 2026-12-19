@@ -28,10 +28,9 @@ class ConfigValidationError(Exception):
 def _is_macos() -> bool:
     """Return True on macOS.
 
-    A function rather than an inline ``sys.platform`` check: mypy narrows on
-    ``sys.platform`` for the platform it runs on, so an inline check made the
-    other branch unreachable on one OS and its ``type: ignore`` unused on the
-    other.
+    A function rather than an inline ``sys.platform`` check: type checkers
+    narrow on ``sys.platform`` for the platform they run on, so an inline check
+    leaves the other platform's branch unchecked.
     """
     return sys.platform == "darwin"
 

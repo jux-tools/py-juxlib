@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 import signxml
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from lxml import etree
-from signxml import XMLSigner  # type: ignore[attr-defined]
+from signxml import XMLSigner
 
 if TYPE_CHECKING:
     from lxml.etree import _Element
@@ -115,7 +115,7 @@ def has_signature(tree: _Element) -> bool:
         True if document contains a Signature element, False otherwise
     """
     if not isinstance(tree, etree._Element):
-        return False  # type: ignore[unreachable]
+        return False
 
     signature = tree.find(".//{http://www.w3.org/2000/09/xmldsig#}Signature")
     return signature is not None

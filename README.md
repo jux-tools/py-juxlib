@@ -101,7 +101,7 @@ uv run ruff format .
 uv run ruff check .
 
 # Type check
-uv run mypy src/juxlib
+uv run ty check src/juxlib
 ```
 
 ## API Specification
