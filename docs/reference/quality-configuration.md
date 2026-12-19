@@ -27,7 +27,7 @@ Single source of truth for all quality settings in py-juxlib.
 | Secret detection (gitleaks) | Yes | - | Yes | Critical security |
 | Ruff linting | Yes | - | Yes | Auto-fix enabled |
 | Ruff formatting | Yes | - | Yes | Auto-fix enabled |
-| mypy type checking | - | Yes | Yes | Full strict mode |
+| ty type checking | - | Yes | Yes | With ruff's ANN rules |
 | pytest (fast) | - | Yes | Yes | Exclude slow/integration |
 | pytest (full) | - | - | Yes | CI only |
 | Coverage report | - | - | Yes | CI only, >85% required |
@@ -36,9 +36,10 @@ Single source of truth for all quality settings in py-juxlib.
 
 | Tool | Min Version | Purpose |
 |------|-------------|---------|
-| pre-commit | 3.0 | Hook framework |
+| prek | 0.5.10 | Hook runner, reads pre-commit's configuration format |
+| git | 2.54 | Runs the push guard from its configuration |
 | ruff | 0.4 | Linting and formatting |
-| mypy | 1.10 | Type checking |
+| ty | 1.5 | Type checking |
 | pytest | 8.0 | Testing |
 | gitleaks | 8.18 | Secret detection |
 
@@ -47,15 +48,29 @@ Single source of truth for all quality settings in py-juxlib.
 | File | Tool | Purpose |
 |------|------|---------|
 | `.editorconfig` | Editors | Formatting baseline |
-| `.pre-commit-config.yaml` | pre-commit | Hook definitions |
-| `pyproject.toml` | ruff, mypy, pytest | Tool-specific settings |
+| `.pre-commit-config.yaml` | prek | Hook definitions |
+| `scripts/check-push-refs.sh` | git | Push guard: only `main` and tags go to GitHub/GitLab |
+| `pyproject.toml` | ruff, ty, pytest | Tool-specific settings |
+
+## Installing the Hooks
+
+Once per clone:
+
+```bash
+prek install --hook-type pre-commit --hook-type pre-push
+git config hook.push-refs.event pre-push
+git config hook.push-refs.command scripts/check-push-refs.sh
+```
+
+The push guard is set in git's configuration rather than in `.pre-commit-config.yaml`
+because prek and pre-commit show a hook only the first ref of a push.
 
 ## Validation Checklist
 
 - [ ] `.editorconfig` matches Formatting Standards table
 - [ ] `pyproject.toml` [tool.ruff] line-length = 88
 - [ ] `pyproject.toml` [tool.ruff.format] indent-style = "space"
-- [ ] `pyproject.toml` [tool.mypy] python_version = "3.11", strict = true
+- [ ] `pyproject.toml` requires-python = ">=3.11", from which ty takes the Python version
 - [ ] Pre-commit runs all "Pre-commit: Yes" checks
 - [ ] Pre-push runs all "Pre-push: Yes" checks
 - [ ] CI runs all checks marked "CI: Yes"

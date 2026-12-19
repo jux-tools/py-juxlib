@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING
 
 from cryptography.x509 import load_pem_x509_certificate
 from lxml import etree
-from signxml import XMLVerifier  # type: ignore[attr-defined]
+from signxml import XMLVerifier
 
 if TYPE_CHECKING:
     from lxml.etree import _Element
@@ -61,7 +61,7 @@ def verify_signature(
         you need detailed error information.
     """
     if not isinstance(tree, etree._Element):
-        return False  # type: ignore[unreachable]
+        return False
 
     # Check if XML has a signature
     signature = tree.find(".//{http://www.w3.org/2000/09/xmldsig#}Signature")

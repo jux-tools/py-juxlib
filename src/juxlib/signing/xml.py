@@ -59,7 +59,7 @@ def load_xml(source: str | bytes | Path) -> _Element:
         if not source.exists():
             raise FileNotFoundError(f"XML file not found: {source}")
         with source.open("rb") as f:
-            return etree.parse(f).getroot()
+            return etree.parse(f).getroot()  # ty: ignore[unsound-return]
 
     # Handle string - could be path or XML content
     if isinstance(source, str):
@@ -70,7 +70,7 @@ def load_xml(source: str | bytes | Path) -> _Element:
             path = Path(source)
             if path.exists():
                 with path.open("rb") as f:
-                    return etree.parse(f).getroot()
+                    return etree.parse(f).getroot()  # ty: ignore[unsound-return]
         # Treat as XML content
         source = source.encode("utf-8")
 

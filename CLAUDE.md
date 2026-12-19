@@ -70,7 +70,7 @@ uv run ruff format .
 uv run ruff check .
 
 # Type check
-uv run mypy src/juxlib
+uv run ty check src/juxlib
 
 # Validate architecture model
 make validate-architecture
@@ -133,8 +133,8 @@ dev = [
     "pytest-xdist>=3.0",
     "hypothesis>=6.0",
     "ruff>=0.4",
-    "mypy>=1.10",
-    "pre-commit>=3.0",
+    "ty>=1.5.0",
+    "prek>=0.5.10",
 ]
 ```
 

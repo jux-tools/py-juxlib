@@ -38,12 +38,12 @@ def _extract_name_from_git_remote() -> str | None:
     # Extract repo name from URL (handles .git suffix)
     match = re.search(r"/([^/]+?)(\.git)?$", remote_url)
     if match:
-        return match.group(1)
+        return str(match.group(1))
 
     # Handle git@host:owner/repo format
     match = re.search(r":([^/]+/)?([^/]+?)(\.git)?$", remote_url)
     if match:
-        return match.group(2)
+        return str(match.group(2))
 
     return None
 
