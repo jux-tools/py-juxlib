@@ -6,6 +6,17 @@ Date: 2026-01-18
 
 Accepted
 
+Amended 2026-12-19: **ty** replaces mypy as the type checker. Three ty rules that are
+off by default (`missing-type-argument`, `unsound-return`, `unused-ignore-comment`) and
+ruff's `ANN` rules keep the checks mypy made on bare generics, returned `Any`, unused
+ignore comments and missing annotations. Unreachable code and comparisons between
+unrelated types, which mypy reported, are no longer checked.
+
+Amended 2026-12-19: **prek** replaces pre-commit to run the git hooks. It reads the same
+`.pre-commit-config.yaml`, so the two stages and their checks are unchanged. The guard
+that lets only `main` and tags reach GitHub/GitLab is `scripts/check-push-refs.sh`, run
+from git's configuration.
+
 ## Context
 
 py-juxlib is a shared Python library that will be consumed by multiple projects (pytest-jux, behave-jux) within the Jux ecosystem. This requires:

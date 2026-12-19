@@ -6,6 +6,9 @@ Date: 2026-01-18
 
 Accepted
 
+Amended 2026-12-19: **ty** replaces mypy, and **prek** replaces pre-commit. See the
+amendments to [ADR-0002](0002-adopt-development-best-practices.md).
+
 ## Context
 
 py-juxlib needs to provide shared functionality for Jux client tools, specifically:
