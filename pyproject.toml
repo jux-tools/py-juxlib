@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "py-juxlib"
-version = "0.3.6"
+version = "0.3.7"
 description = "Shared Python library for Jux tools ecosystem"
 readme = "README.md"
 license = "Apache-2.0"
@@ -52,9 +52,11 @@ dev = [
     "pytest-xdist>=3.0",
     "hypothesis>=6.0",
     "responses>=0.25",
-    "ruff>=0.4",
+    "ruff>=0.17.8",
     "ty>=1.5.0",
     "prek>=0.5.10",
+    "rumdl>=0.4.2",
+    "pip-audit>=2.7",
     "types-requests>=2.31",
     "lxml-stubs>=0.5",
 ]
@@ -141,10 +143,19 @@ mypy-init-return = true  # __init__ needs no return type if its arguments have t
 known-first-party = ["juxlib"]
 
 [tool.ruff.format]
+exclude = ["*.md"]  # ruff would also format the code blocks in Markdown
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
+
+[tool.rumdl]
+# What breaks a page for its reader. The style rules are left off.
+enable = [
+    "MD051",  # links to a heading that does not exist
+    "MD056",  # table rows with the wrong number of cells
+    "MD057",  # relative links to a file that does not exist
+]
 
 [tool.ty.rules]
 # Off by default, and part of what mypy's strict mode checked. Missing annotations

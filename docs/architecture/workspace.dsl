@@ -186,7 +186,6 @@ workspace "py-juxlib" "Shared Python client library for JUnit XML test report op
             }
         }
 
-        theme default
     }
 
     configuration {

@@ -127,4 +127,5 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 
 ## Contributing
 
-Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+Contributions are welcome. Open an issue or a pull request on GitHub. The checks a change must pass are in
+[Quality Configuration](docs/reference/quality-configuration.md).

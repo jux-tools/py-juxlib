@@ -9,7 +9,7 @@ Draft
 
 ## Context
 
-The `.jxz` signed container format ([jux-container-format spec](../../../jux-container-format/specs/v1/jxz-format.md)) defines a ZIP-based package for transmitting signed JUnit XML reports with attachments. py-juxlib currently signs individual XML documents using enveloped XMLDSig (`juxlib.signing`), but the `.jxz` format uses a different approach: a detached signature over a manifest that lists SHA-256 digests of all container entries.
+The `.jxz` signed container format ([jux-container-format spec](https://github.com/jux-tools/jux-container-format/blob/main/specs/v1/jxz-format.md)) defines a ZIP-based package for transmitting signed JUnit XML reports with attachments. py-juxlib currently signs individual XML documents using enveloped XMLDSig (`juxlib.signing`), but the `.jxz` format uses a different approach: a detached signature over a manifest that lists SHA-256 digests of all container entries.
 
 py-juxlib needs to produce `.jxz` containers so that pytest-jux, behave-jux, and future clients can package reports with attachments for submission to jux-openapi compliant servers.
 
@@ -92,7 +92,7 @@ This allows pytest-jux to import from `juxlib` without knowing about `py-jxz` di
 
 ## Related
 
-- [jux-container-format spec](../../../jux-container-format/specs/v1/jxz-format.md) — Format specification
-- [py-jxz](../../../py-jxz/) — The container format library this depends on
+- [jux-container-format spec](https://github.com/jux-tools/jux-container-format/blob/main/specs/v1/jxz-format.md) — Format specification
+- [py-jxz](https://github.com/jux-tools/py-jxz) — The container format library this depends on
 - [ADR-0005](0005-package-submission-endpoint.md) — API submission of built containers
 - [ADR-0003](0003-use-python-technology-stack.md) — Technology stack
